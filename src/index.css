@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Styles */
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(180deg, #1A1714 0%, #2A2520 100%);
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height for mobile */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(212, 168, 75, 0.1);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 75, 0.4);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 168, 75, 0.6);
+}
+
+/* Hope Glow Effect */
+.hope-glow {
+  box-shadow:
+    0 0 20px rgba(212, 168, 75, 0.2),
+    0 0 40px rgba(212, 168, 75, 0.1),
+    0 0 60px rgba(212, 168, 75, 0.05);
+}
+
+.hope-glow-strong {
+  box-shadow:
+    0 0 30px rgba(212, 168, 75, 0.4),
+    0 0 60px rgba(212, 168, 75, 0.2),
+    0 0 100px rgba(212, 168, 75, 0.1);
+}
+
+/* Burst Animation for Checkbox */
+.burst-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 168, 75, 0.6);
+  animation: burst 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Radial Light Burst */
+.light-burst {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(212, 168, 75, 0.8) 0%, transparent 70%);
+  animation: burst 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Screen transitions */
+.screen-enter {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.screen-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.screen-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.screen-exit-active {
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+/* Safe area for mobile */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 20px);
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Warm gradient backgrounds */
+.bg-warm-gradient {
+  background: linear-gradient(135deg, rgba(212, 168, 75, 0.15) 0%, rgba(75, 163, 212, 0.05) 100%);
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #D4A84B 0%, #E3C37B 50%, #D4A84B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button press effect */
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+/* Dot indicators for onboarding */
+.dot-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.dot-indicator.active {
+  width: 24px;
+  border-radius: 4px;
+}
